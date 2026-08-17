@@ -88,10 +88,13 @@
     flex-direction: column;
     align-items: flex-start;
 
-    .date-stamp {
-      transform: rotate(-4deg) scale(0.85);
+    .date-stamp-wrap {
       align-self: flex-end;
       margin-top: -12px;
+    }
+
+    .date-stamp {
+      transform: rotate(-4deg) scale(0.85);
     }
   }
 }

@@ -40,12 +40,12 @@ function PostDetailPage({ getPost, removePost }: PostDetailPageProps) {
         <div>
           <h1 className="post-detail__title">{post.title}</h1>
           <p className="post-detail__meta">
-            {formatWeekday(post.createdAt)}, {formatDate(post.createdAt)} at{" "}
-            {formatTime(post.createdAt)}
+            {formatWeekday(post.createdAt)}, {formatDate(post.createdAt)}
           </p>
           {wasEdited && (
             <p className="post-detail__meta post-detail__meta--muted">
-              Edited {formatWeekday(post.updatedAt)}, {formatDate(post.updatedAt)}
+              Edited {formatWeekday(post.updatedAt)}, {formatDate(post.updatedAt)} at{" "}
+              {formatTime(post.updatedAt)}
             </p>
           )}
         </div>

@@ -1,4 +1,4 @@
-import { formatDate, formatWeekday } from "../../utils/formatDate";
+import { formatDate, formatTime, formatWeekday } from "../../utils/formatDate";
 import "./DateStamp.scss";
 
 interface DateStampProps {
@@ -8,10 +8,15 @@ interface DateStampProps {
 
 function DateStamp({ iso, label = "Posted" }: DateStampProps) {
   return (
-    <div className="date-stamp" aria-label={`${label} on ${formatWeekday(iso)}, ${formatDate(iso)}`}>
-      <span className="date-stamp__ring" aria-hidden="true" />
-      <span className="date-stamp__weekday">{formatWeekday(iso)}</span>
-      <span className="date-stamp__date">{formatDate(iso)}</span>
+    <div
+      className="date-stamp-wrap"
+      aria-label={`${label} on ${formatWeekday(iso)}, ${formatDate(iso)} at ${formatTime(iso)}`}
+    >
+      <div className="date-stamp">
+        <span className="date-stamp__weekday">{formatWeekday(iso)}</span>
+        <span className="date-stamp__date">{formatDate(iso)}</span>
+      </div>
+      <span className="date-stamp__time">{formatTime(iso)}</span>
     </div>
   );
 }

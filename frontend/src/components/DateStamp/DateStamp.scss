@@ -1,5 +1,13 @@
 @use "../../styles/variables" as v;
 
+.date-stamp-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
 .date-stamp {
   position: relative;
   display: inline-flex;
@@ -8,7 +16,6 @@
   justify-content: center;
   width: 84px;
   height: 84px;
-  flex-shrink: 0;
   border-radius: 50%;
   color: v.$color-maroon;
   font-family: v.$font-mono;
@@ -33,10 +40,6 @@
     opacity: 0.4;
   }
 
-  &__ring {
-    display: none;
-  }
-
   &__weekday {
     font-size: 0.56rem;
     letter-spacing: 0.06em;
@@ -50,5 +53,16 @@
     font-weight: 600;
     letter-spacing: 0.03em;
     margin-top: 2px;
+  }
+
+  &__time {
+    font-family: v.$font-mono;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: v.$color-brick;
+    background: v.$color-accent-soft;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
   }
 }
