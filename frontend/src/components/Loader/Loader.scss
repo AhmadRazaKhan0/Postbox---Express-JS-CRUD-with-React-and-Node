@@ -1,0 +1,27 @@
+@use "../../styles/variables" as v;
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: v.$space-sm;
+  padding: v.$space-xl;
+  color: v.$color-text-muted;
+  font-family: v.$font-mono;
+  font-size: 0.85rem;
+
+  &__spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid v.$color-accent-soft;
+    border-top-color: v.$color-maroon;
+    animation: loader-spin 0.7s linear infinite;
+  }
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

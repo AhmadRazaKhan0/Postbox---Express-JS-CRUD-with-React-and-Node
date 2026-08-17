@@ -1,0 +1,22 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.edit-post-page {
+  @include m.card-surface;
+  padding: v.$space-lg;
+  border-top: 4px solid v.$color-gold;
+
+  &__heading {
+    font-size: 1.5rem;
+  }
+
+  &__lead {
+    color: v.$color-text-muted;
+    margin-top: 4px;
+    margin-bottom: v.$space-md;
+  }
+
+  @include m.respond-down(sm) {
+    padding: v.$space-md;
+  }
+}

@@ -1,0 +1,108 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.post-detail {
+  @include m.card-surface;
+  padding: v.$space-lg;
+  border-top: 4px solid v.$color-gold;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-lg;
+
+  &__back {
+    align-self: flex-start;
+    font-size: 0.85rem;
+    color: v.$color-brick;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__header {
+    display: flex;
+    gap: v.$space-md;
+    align-items: flex-start;
+  }
+
+  &__title {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+  }
+
+  &__meta {
+    font-family: v.$font-mono;
+    font-size: 0.8rem;
+    color: v.$color-text-muted;
+    margin-top: 6px;
+
+    &--muted {
+      opacity: 0.8;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-sm;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: v.$color-text;
+    border-top: 1px solid v.$color-border;
+    padding-top: v.$space-md;
+  }
+
+  &__actions {
+    display: flex;
+    gap: v.$space-sm;
+    border-top: 1px solid v.$color-border;
+    padding-top: v.$space-md;
+  }
+
+  &__btn {
+    @include m.button-reset;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+
+    &--primary {
+      background: v.$color-maroon;
+      color: v.$color-white;
+
+      &:hover {
+        background: v.$color-brick;
+      }
+    }
+
+    &--ghost {
+      background: transparent;
+      border: 1.5px solid v.$color-border;
+      color: v.$color-charcoal;
+
+      &:hover {
+        border-color: v.$color-gray;
+      }
+    }
+  }
+
+  @include m.respond-down(sm) {
+    padding: v.$space-md;
+
+    &__header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    &__actions {
+      flex-direction: column;
+    }
+
+    &__btn {
+      justify-content: center;
+    }
+  }
+}

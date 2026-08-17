@@ -1,0 +1,77 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.confirm-dialog {
+  @include m.card-surface;
+  width: min(380px, 90vw);
+  padding: v.$space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+  animation: confirm-pop 0.16s ease;
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(v.$color-black, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: v.$space-md;
+    z-index: 50;
+  }
+
+  &__title {
+    font-size: 1.15rem;
+  }
+
+  &__message {
+    color: v.$color-text-muted;
+    font-size: 0.92rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: v.$space-sm;
+    margin-top: v.$space-sm;
+  }
+
+  &__btn {
+    @include m.button-reset;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.88rem;
+
+    &--ghost {
+      background: transparent;
+      border: 1.5px solid v.$color-border;
+      color: v.$color-charcoal;
+
+      &:hover {
+        border-color: v.$color-gray;
+      }
+    }
+
+    &--danger {
+      background: v.$color-brick;
+      color: v.$color-white;
+
+      &:hover {
+        background: v.$color-maroon;
+      }
+    }
+  }
+}
+
+@keyframes confirm-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

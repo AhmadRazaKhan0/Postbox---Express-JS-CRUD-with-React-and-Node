@@ -1,0 +1,51 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-xl;
+
+  &__composer {
+    @include m.card-surface;
+    padding: v.$space-lg;
+    border-top: 4px solid v.$color-gold;
+    position: relative;
+  }
+
+  &__heading {
+    font-size: 1.6rem;
+  }
+
+  &__lead {
+    color: v.$color-text-muted;
+    margin-top: 4px;
+    margin-bottom: v.$space-md;
+  }
+
+  &__list-header {
+    display: flex;
+    align-items: baseline;
+    gap: v.$space-sm;
+    margin-bottom: v.$space-md;
+  }
+
+  &__list-heading {
+    font-size: 1.25rem;
+  }
+
+  &__count {
+    font-family: v.$font-mono;
+    font-size: 0.78rem;
+    color: v.$color-brick;
+    background: v.$color-accent-soft;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  @include m.respond-down(sm) {
+    &__composer {
+      padding: v.$space-md;
+    }
+  }
+}

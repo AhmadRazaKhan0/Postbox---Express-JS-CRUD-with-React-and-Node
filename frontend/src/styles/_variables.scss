@@ -1,0 +1,50 @@
+// ===== Palette (from https://colorkit.co/palette/741d23-912a2c-f1b321-f8d990-ffffff-3c4643-808080-000000/) =====
+$color-maroon: #741d23; // primary — letterhead, headings, primary actions
+$color-brick: #912a2c; // secondary — hover states, accents
+$color-gold: #f1b321; // accent — postmark, focus rings, highlights
+$color-cream: #f8d990; // warm surface — cards, badges
+$color-white: #ffffff; // base background
+$color-charcoal: #3c4643; // ink — body copy, footer
+$color-gray: #808080; // muted text, borders
+$color-black: #000000; // deepest ink, shadows
+
+// ===== Semantic tokens =====
+$color-bg: $color-white;
+$color-surface: $color-white;
+$color-surface-alt: #fffaf0;
+$color-text: $color-charcoal;
+$color-text-muted: $color-gray;
+$color-border: rgba($color-charcoal, 0.14);
+$color-primary: $color-maroon;
+$color-primary-hover: $color-brick;
+$color-accent: $color-gold;
+$color-accent-soft: $color-cream;
+$color-danger: $color-brick;
+
+// ===== Typography =====
+$font-display: "Playfair Display", "Georgia", serif;
+$font-body: "Work Sans", "Segoe UI", sans-serif;
+$font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+// ===== Spacing scale =====
+$space-xs: 0.4rem;
+$space-sm: 0.8rem;
+$space-md: 1.4rem;
+$space-lg: 2.2rem;
+$space-xl: 3.6rem;
+$space-2xl: 5.2rem;
+
+// ===== Radius / shadow =====
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$shadow-card: 0 2px 4px rgba($color-black, 0.06), 0 10px 24px rgba($color-maroon, 0.08);
+$shadow-card-hover: 0 6px 10px rgba($color-black, 0.08), 0 20px 34px rgba($color-maroon, 0.14);
+
+// ===== Breakpoints =====
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1080px;
+
+// ===== Layout =====
+$content-width: 920px;

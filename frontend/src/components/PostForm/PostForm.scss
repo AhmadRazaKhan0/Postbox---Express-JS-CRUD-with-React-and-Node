@@ -1,0 +1,114 @@
+@use "../../styles/variables" as v;
+@use "../../styles/mixins" as m;
+
+.post-form {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-md;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    font-family: v.$font-mono;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: v.$color-brick;
+  }
+
+  &__input,
+  &__textarea {
+    border: 1.5px solid v.$color-border;
+    border-radius: v.$radius-sm;
+    padding: 0.7rem 0.9rem;
+    background: v.$color-surface-alt;
+    color: v.$color-text;
+    font-size: 1rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    resize: vertical;
+
+    &:hover {
+      border-color: v.$color-gray;
+    }
+
+    &:focus-visible {
+      border-color: v.$color-gold;
+      @include m.focus-ring;
+    }
+
+    &::placeholder {
+      color: rgba(v.$color-gray, 0.85);
+    }
+  }
+
+  &__textarea {
+    font-family: v.$font-body;
+    line-height: 1.6;
+    min-height: 140px;
+  }
+
+  &__error {
+    font-size: 0.78rem;
+    color: v.$color-brick;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: v.$space-sm;
+    flex-wrap: wrap;
+  }
+
+  &__btn {
+    @include m.button-reset;
+    padding: 0.65rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &--primary {
+      background: v.$color-maroon;
+      color: v.$color-white;
+      box-shadow: 0 6px 14px rgba(v.$color-maroon, 0.28);
+
+      &:hover:not(:disabled) {
+        background: v.$color-brick;
+      }
+
+      &:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+    }
+
+    &--ghost {
+      background: transparent;
+      color: v.$color-charcoal;
+      border: 1.5px solid v.$color-border;
+
+      &:hover:not(:disabled) {
+        border-color: v.$color-gray;
+      }
+    }
+  }
+
+  @include m.respond-down(sm) {
+    &__actions {
+      flex-direction: column-reverse;
+    }
+
+    &__btn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+}
